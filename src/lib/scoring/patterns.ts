@@ -14,3 +14,10 @@ export function detectPatterns(attempts: Mismatch[][], window = 3, min = 2): str
   }
   return [...counts.entries()].filter(([, n]) => n >= min).map(([id]) => id).sort();
 }
+
+/** Same rule, for stored contrast-id lists (one list per attempt). */
+export function detectPatternsFromIds(attempts: string[][], window = 3, min = 2): string[] {
+  const counts = new Map<string, number>();
+  for (const att of attempts.slice(-window)) for (const id of new Set(att)) counts.set(id, (counts.get(id) ?? 0) + 1);
+  return [...counts.entries()].filter(([, n]) => n >= min).map(([id]) => id).sort();
+}
