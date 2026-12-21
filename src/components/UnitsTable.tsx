@@ -19,9 +19,9 @@ export default function UnitsTable() {
             <tr key={u.id} className="border-b border-rule">
               <td className="py-4 pr-4" style={{ fontFamily: "var(--font-mono)" }}>{String(u.number).padStart(2, "0")}</td>
               <td className="py-4 pr-4">
-                <Link href={`/unit/${u.id}`} className="link">
-                  <span lang="kn" className="kn-display" style={{ fontSize: 28 }}>{u.kannada}</span>{" "}
-                  <span style={{ fontSize: 16 }}>{u.english}</span>
+                <Link href={`/unit/${u.id}`} className="row-link">
+                  <span lang="kn" className="kn-display" style={{ fontSize: 32 }}>{u.kannada}</span>
+                  <span className="link-text">{u.english}</span>
                 </Link>
               </td>
               <td className="py-4 text-right" style={{ fontFamily: "var(--font-mono)" }}>{learned} / {ps.length}</td>

@@ -103,3 +103,44 @@ body {
   .print-row { break-inside: avoid; }
   @page { margin: 18mm; }
 }
+
+/* ---- Workbook layer. Spacing steps: 8 / 16 / 24 / 48. ---- */
+.wordmark { font-family: var(--font-display); font-size: 24px; letter-spacing: -0.02em; line-height: 1.05; color: var(--ink); text-decoration: none; padding: 12px 0; }
+.wordmark:hover { text-decoration: underline; text-decoration-color: var(--accent-line); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+.tab { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); text-decoration: none; box-shadow: inset 0 -3px 0 transparent; }
+.tab:hover { box-shadow: inset 0 -2px 0 var(--accent-line); }
+.tab:active { box-shadow: inset 0 -3px 0 var(--accent-pressed); }
+.tab-on { font-weight: 500; box-shadow: inset 0 -3px 0 var(--accent-line); }
+.tab-on:hover { box-shadow: inset 0 -3px 0 var(--accent-line); }
+
+.note { font-size: 14px; line-height: 1.6; color: var(--ink-muted); max-width: 34ch; }
+.intro { font-size: 20px; margin: 0; color: var(--ink-muted); }
+
+.phrase { font-size: clamp(44px, 9vw, 72px); overflow-wrap: anywhere; }
+.roman { font-family: var(--font-mono); font-size: 20px; margin: 8px 0 0; }
+.english { font-size: 16px; margin: 8px 0 0; color: var(--ink-muted); }
+.mono-sm { font-family: var(--font-mono); font-size: 14px; }
+.muted-sm { font-size: 14px; color: var(--ink-muted); }
+
+/* Standalone links and buttons get 44px targets. */
+.tap { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; }
+.link:active { text-decoration-color: var(--accent-pressed); text-decoration-thickness: 3px; }
+
+/* Feedback marks on the big phrase read at display size. */
+.phrase .mark-ok, .phrase .mark-off { text-decoration-thickness: 3px; text-underline-offset: 10px; }
+.verdict { font-family: var(--font-mono); font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; margin: 0; }
+.feedback-note { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: baseline; margin: 16px 0 0; font-size: 16px; color: var(--off); }
+
+.field-label { display: block; font-size: 16px; font-weight: 600; }
+.field { display: block; width: 100%; margin-top: 8px; padding: 16px; font-size: 28px; background: var(--surface); border: 1px solid var(--ink); border-radius: 4px; color: var(--ink); }
+.help { font-size: 14px; color: var(--ink-muted); margin: 8px 0 0; }
+
+.drill-row { display: grid; grid-template-columns: minmax(110px, 160px) 120px 1fr; gap: 16px; align-items: baseline; border-bottom: 1px solid var(--rule); padding: 16px 0; }
+@media (max-width: 520px) { .drill-row { grid-template-columns: 1fr auto; } .drill-row .muted-sm { grid-column: 1 / -1; } }
+
+/* Whole-row link: no underline on the script; the English label carries the accent underline and a leading bar appears on hover. */
+.row-link { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; color: var(--ink); text-decoration: none; min-height: 44px; }
+.link-text { text-decoration: underline; text-decoration-color: var(--accent-line); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.row-link:hover .link-text { text-decoration-thickness: 3px; }
+.row-link:active .link-text { text-decoration-color: var(--accent-pressed); }

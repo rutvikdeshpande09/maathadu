@@ -51,3 +51,9 @@ export function weekly(p: Progress, today = dayKey()) {
   for (const pp of Object.values(p)) if (window.has(pp.last)) { days.add(pp.last); if (pp.gotIt > 0) phrases++; }
   return { days: days.size, phrases };
 }
+
+/** "today", "yesterday", "3 days ago", or a plain date once it is more than two weeks old. */
+export function humanDate(day: string, today = dayKey()): string {
+  for (let n = 0; n <= 14; n++) if (addDays(day, n) === today) return n === 0 ? "today" : n === 1 ? "yesterday" : `${n} days ago`;
+  return day;
+}

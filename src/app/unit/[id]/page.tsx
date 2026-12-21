@@ -17,10 +17,10 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         {phrasesInUnit(id).map((p, i) => (
           <li key={p.id} className="grid grid-cols-[32px_1fr] gap-3 border-b border-rule py-4">
             <span style={{ fontFamily: "var(--font-mono)", fontSize: 14 }}>{String(i + 1).padStart(2, "0")}</span>
-            <Link href={`/practice/${p.id}`} className="link self-start justify-self-start">
-              <span lang="kn" className="kn-display" style={{ fontSize: 28 }}>{p.kannada}</span>{" "}
-              <span style={{ fontFamily: "var(--font-mono)", fontSize: 14 }}>{p.roman}</span>{" "}
-              <span style={{ fontSize: 14 }}>{p.english}</span>
+            <Link href={`/practice/${p.id}`} className="row-link">
+              <span lang="kn" className="kn-display" style={{ fontSize: 32 }}>{p.kannada}</span>
+              <span className="mono-sm">{p.roman}</span>
+              <span className="link-text">{p.english}</span>
             </Link>
           </li>
         ))}

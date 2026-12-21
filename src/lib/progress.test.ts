@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { record, pickToday, weekly, addDays, isDue, INTERVALS } from "./progress";
+import { record, pickToday, weekly, addDays, isDue, humanDate, INTERVALS } from "./progress";
 
 const T = "2027-01-04";
 describe("leitner review", () => {
@@ -50,5 +50,11 @@ describe("leitner review", () => {
     p = record(p, "b", true, [], "2027-01-03");
     p = record(p, "c", false, ["x"], "2027-01-03");
     expect(weekly(p, T)).toEqual({ days: 2, phrases: 2 });
+  });
+  it("humanDate says today, yesterday, N days ago", () => {
+    expect(humanDate(T, T)).toBe("today");
+    expect(humanDate("2027-01-03", T)).toBe("yesterday");
+    expect(humanDate("2026-12-31", T)).toBe("4 days ago");
+    expect(humanDate("2026-11-01", T)).toBe("2026-11-01");
   });
 });
