@@ -100,6 +100,15 @@ States covered for each: default, hover, focus, active, disabled, loading, error
 
 **Icons**: lucide-react at 1.5px stroke, used sparingly (mic, play, printer, chevron). Never emoji.
 
+## Changes after the first visual review (Dec 21)
+Informed by the saved design-tip screenshots (left-align, one icon set, no gradients, one card style, human dates, pressed states, 44px targets, skeletons, short labels, real app icon) and by screenshots of the live site.
+- **Nav is a tab row.** The current tab has the 3px accent bar and heavier weight; others show a 2px accent underline only on hover. Three permanent underlines looked like noise.
+- **Marks live on the 72px phrase,** not on a second copy. At display size the underline is 3px (not 2px) with a 10px offset so it reads. Small labels keep 2px.
+- **Margin on mobile is one mono line.** The longer note moves under the main column.
+- **Standalone links and buttons are 44px tall** (`.tap`, `.tab`, `.row-link`).
+- **Dates are human** ("today", "yesterday", "4 days ago").
+- **App icon:** flat ink square with three ruled lines and a cursor block. No gradient.
+
 ## Banned list (audit checklist for Step 9)
 Gradients, `backdrop-filter`, glow or drop shadows, pure `#000`, default Tailwind indigo/violet, gradient text, emoji icons, confetti, mascot, equal rounded-xl card grids, 3-column bento, bouncy animation, hover scaling, white text on accent, accent on anything not clickable, lorem ipsum, "John Doe", marketing slogans.
 

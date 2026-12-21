@@ -27,7 +27,7 @@ export default function Today() {
   return (
     <Shell margin={margin} note={note} progress={learned / phrases.length}>
       {!today ? <PhraseSkeleton /> : phrase ? (
-        <div className="space-y-8">
+        <div className="flex flex-col items-start gap-8">
           {seen === 0 && <p className="intro">Nothing practiced yet. Start with how to greet your ajji.</p>}
           <PhraseDisplay phrase={phrase} />
           <Link href={`/practice/${phrase.id}`} className="btn w-full md:w-auto">Practice this phrase</Link>
