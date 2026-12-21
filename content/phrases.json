@@ -1,0 +1,14 @@
+[
+  { "id": "u1p1", "kannada": "ನಮಸ್ಕಾರ", "roman": "namaskāra", "english": "Hello (greetings)", "unit": "u1", "notes": "", "verified": false },
+  { "id": "u1p2", "kannada": "ಹೇಗಿದ್ದೀರಾ?", "roman": "hēgiddīrā?", "english": "How are you? (respectful)", "unit": "u1", "notes": "", "verified": false },
+  { "id": "u1p3", "kannada": "ನಾನು ಚೆನ್ನಾಗಿದ್ದೇನೆ", "roman": "nānu cennāgiddēne", "english": "I am fine", "unit": "u1", "notes": "", "verified": false },
+  { "id": "u1p4", "kannada": "ಶುಭೋದಯ", "roman": "śubhōdaya", "english": "Good morning", "unit": "u1", "notes": "", "verified": false },
+  { "id": "u1p5", "kannada": "ಶುಭ ರಾತ್ರಿ", "roman": "śubha rātri", "english": "Good night", "unit": "u1", "notes": "", "verified": false },
+  { "id": "u1p6", "kannada": "ಮತ್ತೆ ಸಿಗೋಣ", "roman": "matte sigōṇa", "english": "See you again", "unit": "u1", "notes": "", "verified": false },
+  { "id": "u2p1", "kannada": "ಇದು ನನ್ನ ಅಜ್ಜಿ", "roman": "idu nanna ajji", "english": "This is my grandmother", "unit": "u2", "notes": "", "verified": false },
+  { "id": "u2p2", "kannada": "ಅವರು ನನ್ನ ಅಜ್ಜ", "roman": "avaru nanna ajja", "english": "He is my grandfather", "unit": "u2", "notes": "", "verified": false },
+  { "id": "u2p3", "kannada": "ಅಮ್ಮ ಎಲ್ಲಿ?", "roman": "amma elli?", "english": "Where is Mom?", "unit": "u2", "notes": "", "verified": false },
+  { "id": "u2p4", "kannada": "ಅಪ್ಪ ಮನೆಯಲ್ಲಿದ್ದಾರೆ", "roman": "appa maneyalliddāre", "english": "Dad is at home", "unit": "u2", "notes": "", "verified": false },
+  { "id": "u2p5", "kannada": "ನನಗೆ ಒಬ್ಬ ಅಣ್ಣ ಇದ್ದಾನೆ", "roman": "nanage obba aṇṇa iddāne", "english": "I have an older brother", "unit": "u2", "notes": "", "verified": false },
+  { "id": "u2p6", "kannada": "ನನಗೆ ಒಬ್ಬ ಅಕ್ಕ ಇದ್ದಾಳೆ", "roman": "nanage obba akka iddāḷe", "english": "I have an older sister", "unit": "u2", "notes": "", "verified": false }
+]

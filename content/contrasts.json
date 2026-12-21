@@ -1,0 +1,542 @@
+[
+  {
+    "id": "dental-retroflex-t",
+    "pair": [
+      "ತ",
+      "ಟ"
+    ],
+    "label": "dental vs retroflex t",
+    "description": "Dental ತ: tongue tip touches the back of the upper teeth. Retroflex ಟ: tongue tip curls back to the roof of the mouth.",
+    "drills": [
+      {
+        "kannada": "ತಲೆ",
+        "roman": "tale",
+        "english": "head",
+        "side": "a"
+      },
+      {
+        "kannada": "ತಾಯಿ",
+        "roman": "tāyi",
+        "english": "mother",
+        "side": "a"
+      },
+      {
+        "kannada": "ತಂದೆ",
+        "roman": "tande",
+        "english": "father",
+        "side": "a"
+      },
+      {
+        "kannada": "ತಿಂಡಿ",
+        "roman": "tiṇḍi",
+        "english": "snack, breakfast",
+        "side": "a"
+      },
+      {
+        "kannada": "ಊಟ",
+        "roman": "ūṭa",
+        "english": "meal",
+        "side": "b"
+      },
+      {
+        "kannada": "ಆಟ",
+        "roman": "āṭa",
+        "english": "play, game",
+        "side": "b"
+      },
+      {
+        "kannada": "ಬಟ್ಟೆ",
+        "roman": "baṭṭe",
+        "english": "cloth",
+        "side": "b"
+      },
+      {
+        "kannada": "ಟೋಪಿ",
+        "roman": "ṭōpi",
+        "english": "cap",
+        "side": "b"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "dental-retroflex-d",
+    "pair": [
+      "ದ",
+      "ಡ"
+    ],
+    "label": "dental vs retroflex d",
+    "description": "Dental ದ: tongue tip touches the back of the upper teeth. Retroflex ಡ: tongue tip curls back to the roof of the mouth.",
+    "drills": [
+      {
+        "kannada": "ದಿನ",
+        "roman": "dina",
+        "english": "day",
+        "side": "a"
+      },
+      {
+        "kannada": "ದೀಪ",
+        "roman": "dīpa",
+        "english": "lamp",
+        "side": "a"
+      },
+      {
+        "kannada": "ದಾರಿ",
+        "roman": "dāri",
+        "english": "road",
+        "side": "a"
+      },
+      {
+        "kannada": "ದೋಸೆ",
+        "roman": "dōse",
+        "english": "dosa",
+        "side": "a"
+      },
+      {
+        "kannada": "ಹಾಡು",
+        "roman": "hāḍu",
+        "english": "song",
+        "side": "b"
+      },
+      {
+        "kannada": "ಕಾಡು",
+        "roman": "kāḍu",
+        "english": "forest",
+        "side": "b"
+      },
+      {
+        "kannada": "ಡಬ್ಬಿ",
+        "roman": "ḍabbi",
+        "english": "box",
+        "side": "b"
+      },
+      {
+        "kannada": "ಡೋಲು",
+        "roman": "ḍōlu",
+        "english": "drum",
+        "side": "b"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "dental-retroflex-n",
+    "pair": [
+      "ನ",
+      "ಣ"
+    ],
+    "label": "dental vs retroflex n",
+    "description": "Dental ನ: tongue tip touches the back of the upper teeth. Retroflex ಣ: tongue tip curls back to the roof of the mouth.",
+    "drills": [
+      {
+        "kannada": "ನೀರು",
+        "roman": "nīru",
+        "english": "water",
+        "side": "a"
+      },
+      {
+        "kannada": "ನಗು",
+        "roman": "nagu",
+        "english": "smile",
+        "side": "a"
+      },
+      {
+        "kannada": "ನದಿ",
+        "roman": "nadi",
+        "english": "river",
+        "side": "a"
+      },
+      {
+        "kannada": "ನಾಯಿ",
+        "roman": "nāyi",
+        "english": "dog",
+        "side": "a"
+      },
+      {
+        "kannada": "ಅಣ್ಣ",
+        "roman": "aṇṇa",
+        "english": "older brother",
+        "side": "b"
+      },
+      {
+        "kannada": "ಕಣ್ಣು",
+        "roman": "kaṇṇu",
+        "english": "eye",
+        "side": "b"
+      },
+      {
+        "kannada": "ಬಣ್ಣ",
+        "roman": "baṇṇa",
+        "english": "colour",
+        "side": "b"
+      },
+      {
+        "kannada": "ಮಣ್ಣು",
+        "roman": "maṇṇu",
+        "english": "soil",
+        "side": "b"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "k-kh",
+    "pair": [
+      "ಕ",
+      "ಖ"
+    ],
+    "label": "unaspirated vs aspirated k",
+    "description": "ಕ is said with no puff of air. ಖ is said with a small puff of air after the k.",
+    "drills": [
+      {
+        "kannada": "ಕಾಲು",
+        "roman": "kālu",
+        "english": "leg, foot",
+        "side": "a"
+      },
+      {
+        "kannada": "ಕೈ",
+        "roman": "kai",
+        "english": "hand",
+        "side": "a"
+      },
+      {
+        "kannada": "ಕಲ್ಲು",
+        "roman": "kallu",
+        "english": "stone",
+        "side": "a"
+      },
+      {
+        "kannada": "ಕಾಗೆ",
+        "roman": "kāge",
+        "english": "crow",
+        "side": "a"
+      },
+      {
+        "kannada": "ಖಾಲಿ",
+        "roman": "khāli",
+        "english": "empty",
+        "side": "b"
+      },
+      {
+        "kannada": "ಖುಷಿ",
+        "roman": "khuṣi",
+        "english": "joy",
+        "side": "b"
+      },
+      {
+        "kannada": "ಮುಖ",
+        "roman": "mukha",
+        "english": "face",
+        "side": "b"
+      },
+      {
+        "kannada": "ಸುಖ",
+        "roman": "sukha",
+        "english": "comfort, happiness",
+        "side": "b"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "g-gh",
+    "pair": [
+      "ಗ",
+      "ಘ"
+    ],
+    "label": "unaspirated vs aspirated g",
+    "description": "ಗ is said with no puff of air. ಘ is said with a small puff of air after the g.",
+    "drills": [
+      {
+        "kannada": "ಗಾಳಿ",
+        "roman": "gāḷi",
+        "english": "wind",
+        "side": "a"
+      },
+      {
+        "kannada": "ಗುಡಿ",
+        "roman": "guḍi",
+        "english": "temple",
+        "side": "a"
+      },
+      {
+        "kannada": "ಗೆಳೆಯ",
+        "roman": "geḷeya",
+        "english": "friend",
+        "side": "a"
+      },
+      {
+        "kannada": "ಗಂಟೆ",
+        "roman": "gaṇṭe",
+        "english": "bell, hour",
+        "side": "a"
+      },
+      {
+        "kannada": "ಘಟನೆ",
+        "roman": "ghaṭane",
+        "english": "event",
+        "side": "b"
+      },
+      {
+        "kannada": "ಘನ",
+        "roman": "ghana",
+        "english": "solid, great",
+        "side": "b"
+      },
+      {
+        "kannada": "ಮೇಘ",
+        "roman": "mēgha",
+        "english": "cloud",
+        "side": "b"
+      },
+      {
+        "kannada": "ಘೋಷಣೆ",
+        "roman": "ghōṣaṇe",
+        "english": "announcement",
+        "side": "b"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "a-aa",
+    "pair": [
+      "ಅ",
+      "ಆ"
+    ],
+    "label": "short vs long a",
+    "description": "ಅ is a short sound. ಆ is held about twice as long.",
+    "drills": [
+      {
+        "kannada": "ಅಮ್ಮ",
+        "roman": "amma",
+        "english": "mother",
+        "side": "a"
+      },
+      {
+        "kannada": "ಅಜ್ಜ",
+        "roman": "ajja",
+        "english": "grandfather",
+        "side": "a"
+      },
+      {
+        "kannada": "ಅಪ್ಪ",
+        "roman": "appa",
+        "english": "father",
+        "side": "a"
+      },
+      {
+        "kannada": "ಅಕ್ಕ",
+        "roman": "akka",
+        "english": "older sister",
+        "side": "a"
+      },
+      {
+        "kannada": "ಆಟ",
+        "roman": "āṭa",
+        "english": "play, game",
+        "side": "b"
+      },
+      {
+        "kannada": "ಆನೆ",
+        "roman": "āne",
+        "english": "elephant",
+        "side": "b"
+      },
+      {
+        "kannada": "ಆಮೆ",
+        "roman": "āme",
+        "english": "tortoise",
+        "side": "b"
+      },
+      {
+        "kannada": "ಆಕಾಶ",
+        "roman": "ākāśa",
+        "english": "sky",
+        "side": "b"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "i-ii",
+    "pair": [
+      "ಇ",
+      "ಈ"
+    ],
+    "label": "short vs long i",
+    "description": "ಇ is a short sound. ಈ is held about twice as long.",
+    "drills": [
+      {
+        "kannada": "ಇಲ್ಲಿ",
+        "roman": "illi",
+        "english": "here",
+        "side": "a"
+      },
+      {
+        "kannada": "ಇದು",
+        "roman": "idu",
+        "english": "this",
+        "side": "a"
+      },
+      {
+        "kannada": "ಇಲಿ",
+        "roman": "ili",
+        "english": "mouse",
+        "side": "a"
+      },
+      {
+        "kannada": "ಇರುವೆ",
+        "roman": "iruve",
+        "english": "ant",
+        "side": "a"
+      },
+      {
+        "kannada": "ಈಗ",
+        "roman": "īga",
+        "english": "now",
+        "side": "b"
+      },
+      {
+        "kannada": "ಈಜು",
+        "roman": "īju",
+        "english": "swim",
+        "side": "b"
+      },
+      {
+        "kannada": "ಈರುಳ್ಳಿ",
+        "roman": "īruḷḷi",
+        "english": "onion",
+        "side": "b"
+      },
+      {
+        "kannada": "ಈ",
+        "roman": "ī",
+        "english": "this (before a noun)",
+        "side": "b"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "u-uu",
+    "pair": [
+      "ಉ",
+      "ಊ"
+    ],
+    "label": "short vs long u",
+    "description": "ಉ is a short sound. ಊ is held about twice as long.",
+    "drills": [
+      {
+        "kannada": "ಉಪ್ಪು",
+        "roman": "uppu",
+        "english": "salt",
+        "side": "a"
+      },
+      {
+        "kannada": "ಉಗುರು",
+        "roman": "uguru",
+        "english": "nail",
+        "side": "a"
+      },
+      {
+        "kannada": "ಉದ್ದ",
+        "roman": "udda",
+        "english": "long",
+        "side": "a"
+      },
+      {
+        "kannada": "ಉಂಗುರ",
+        "roman": "uṅgura",
+        "english": "ring",
+        "side": "a"
+      },
+      {
+        "kannada": "ಊಟ",
+        "roman": "ūṭa",
+        "english": "meal",
+        "side": "b"
+      },
+      {
+        "kannada": "ಊರು",
+        "roman": "ūru",
+        "english": "town, village",
+        "side": "b"
+      },
+      {
+        "kannada": "ಊದು",
+        "roman": "ūdu",
+        "english": "blow",
+        "side": "b"
+      },
+      {
+        "kannada": "ಊಹೆ",
+        "roman": "ūhe",
+        "english": "guess",
+        "side": "b"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "l-ll",
+    "pair": [
+      "ಲ",
+      "ಳ"
+    ],
+    "label": "l vs retroflex l",
+    "description": "ಲ: tongue tip touches just behind the upper teeth. ಳ: tongue tip curls back and touches the roof of the mouth.",
+    "drills": [
+      {
+        "kannada": "ಕಾಲ",
+        "roman": "kāla",
+        "english": "time",
+        "side": "a"
+      },
+      {
+        "kannada": "ಮಲೆ",
+        "roman": "male",
+        "english": "hill",
+        "side": "a"
+      },
+      {
+        "kannada": "ಹಾಲು",
+        "roman": "hālu",
+        "english": "milk",
+        "side": "a"
+      },
+      {
+        "kannada": "ಕಲ್ಲು",
+        "roman": "kallu",
+        "english": "stone",
+        "side": "a"
+      },
+      {
+        "kannada": "ಕಾಳ",
+        "roman": "kāḷa",
+        "english": "grain",
+        "side": "b"
+      },
+      {
+        "kannada": "ಮಳೆ",
+        "roman": "maḷe",
+        "english": "rain",
+        "side": "b"
+      },
+      {
+        "kannada": "ಹಾಳು",
+        "roman": "hāḷu",
+        "english": "ruin, waste",
+        "side": "b"
+      },
+      {
+        "kannada": "ಬಳೆ",
+        "roman": "baḷe",
+        "english": "bangle",
+        "side": "b"
+      }
+    ],
+    "verified": false
+  }
+]

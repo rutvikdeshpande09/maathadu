@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* Tokens: see docs/design-system.md. Accent is for clickable things only. */
+:root {
+  --paper: #F4F3EF;
+  --surface: #FAF9F6;
+  --ink: #18181B;
+  --ink-muted: #5B5B63;
+  --rule: #E4E2DC;
+  --accent: #FF4F1A;
+  --accent-line: #F04A15;
+  --accent-pressed: #E64311;
+  --ok: #1F6B4A;
+  --off: #A15C00;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-ok: var(--ok);
+  --color-off: var(--off);
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-display: var(--font-newsreader), Georgia, serif;
+  --font-kn-display: var(--font-kn-serif), serif;
+  --font-kn: var(--font-kn-sans), sans-serif;
+}
+
+html { background: var(--paper); }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Kannada script: generous line height, no tracking, ever. */
+:lang(kn), .kn { font-family: var(--font-kn); line-height: 1.7; letter-spacing: 0; }
+.kn-display { font-family: var(--font-kn-display); line-height: 1.7; letter-spacing: 0; }
+
+.display { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.05; }
+.label { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+
+/* Text link / secondary action: 2px accent underline, 3px on hover, no colour change. */
+.link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  background: none; border: 0; padding: 0; font: inherit; cursor: pointer;
+}
+.link:hover { text-decoration-thickness: 3px; }
+
+/* Primary action: flat accent fill, ink text, 1px ink border, 4px radius. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--accent); color: var(--ink);
+  border: 1px solid var(--ink); border-radius: 4px;
+  padding: 14px 24px; font-family: var(--font-sans); font-size: 20px; font-weight: 600; line-height: 1.2;
+  cursor: pointer;
+}
+.btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.btn:active { background: var(--accent-pressed); }
+.btn:disabled, .btn[aria-disabled="true"] {
+  background: var(--rule); color: var(--ink-muted); border-color: var(--rule); cursor: not-allowed; text-decoration: none;
+}
+
+/* Selected row / choice: 3px accent bar on the leading edge plus heavier weight. */
+.selected { box-shadow: inset 3px 0 0 var(--accent-line); font-weight: 600; }
+
+/* Focus ring on every interactive element: ink outline plus accent outer ring. */
+:is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--accent-line);
+}
+
+/* Feedback marks: underline plus mono label. Never used on buttons. */
+.mark-ok { text-decoration: underline; text-decoration-color: var(--ok); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.mark-off { text-decoration: underline; text-decoration-color: var(--off); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* Skeleton: flat rule colour, no shimmer. */
+.skeleton { background: var(--rule); border-radius: 2px; }
+
+/* Motion: 150-200ms ease-out, opacity and transform only. */
+.fade-in { animation: fade-in 180ms ease-out; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

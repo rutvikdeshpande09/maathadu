@@ -1,0 +1,1 @@
+{ "note": "Mismatches the recognizer makes on correct speech. Fill in from the eval (false-flag table). Each entry: {\"target\":\"ಅ\",\"heard\":\"ಆ\"}.", "pairs": [] }
