@@ -31,7 +31,7 @@ export default function Page() {
                 const words = c.drills.filter((d) => d.side === side).slice(0, 4);
                 return (
                   <div key={side} className="border-t border-ink pt-4">
-                    <KannadaPhrase as="p" size="lg" className="text-terra">{mark}</KannadaPhrase>
+                    <KannadaPhrase as="p" size="lg" className="text-mark">{mark}</KannadaPhrase>
                     {c.cue && (
                       <div className="mt-2 grid items-center gap-4 sm:grid-cols-[140px_1fr]">
                         <TongueDiagram kind={s === 0 ? "dental" : "retroflex"} label={`Sketch of the tongue: ${c.cue[side]}`} />

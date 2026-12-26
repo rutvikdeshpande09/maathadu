@@ -16,9 +16,9 @@ export default function TongueDiagram({ kind, label }: { kind: "dental" | "retro
       <path d="M26 40 L26 62 L40 62 L40 40 Z" fill="var(--page)" stroke="var(--ink)" strokeWidth="2" strokeLinejoin="round" />
       {/* floor of the mouth */}
       <path d="M30 108 C80 122 130 124 184 118" fill="none" stroke="var(--edge)" strokeWidth="2" strokeLinecap="round" strokeDasharray="1 6" />
-      <path d={tongue} fill="var(--terra)" fillOpacity="0.16" stroke="var(--terra)" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d={tongue} fill="var(--mark)" fillOpacity="0.16" stroke="var(--mark)" strokeWidth="2.5" strokeLinejoin="round" />
       {/* where the tip lands */}
-      <circle cx={kind === "dental" ? 43 : 84} cy={kind === "dental" ? 60 : 52} r="4" fill="var(--terra)" />
+      <circle cx={kind === "dental" ? 43 : 84} cy={kind === "dental" ? 60 : 52} r="4" fill="var(--mark)" />
     </svg>
   );
 }

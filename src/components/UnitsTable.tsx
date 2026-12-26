@@ -17,7 +17,7 @@ export default function UnitsTable() {
               <span className="serif text-[20px] text-ink-muted">{String(u.number).padStart(2, "0")}</span>
               <span className="flex flex-wrap items-baseline gap-x-5">
                 <KannadaPhrase as="span" size="lg">{u.kannada}</KannadaPhrase>
-                <span className="text-[17px] underline decoration-terra decoration-2 underline-offset-4 group-hover:decoration-[3px]">{u.english}</span>
+                <span className="text-[17px] underline decoration-accent decoration-2 underline-offset-4 group-hover:decoration-[3px]">{u.english}</span>
               </span>
               <span className="text-[15px] text-ink-muted">{learned} of {ps.length} said</span>
             </Link>

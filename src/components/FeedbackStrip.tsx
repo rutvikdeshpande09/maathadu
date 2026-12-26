@@ -31,7 +31,7 @@ export default function FeedbackStrip({ result }: { result: ScoreResult }) {
               <SoundChip status="off" className="kn-display self-start justify-self-start text-[30px]"><span lang="kn">{r.text}</span></SoundChip>
               <div>
                 <p className="m-0 text-[16px]"><span className="font-semibold">What happened. </span>{r.happened}</p>
-                <p className="m-0 mt-1 text-[16px]"><span className="font-semibold text-terra">Try this. </span>{r.tryNext}</p>
+                <p className="m-0 mt-1 text-[16px]"><span className="font-semibold text-mark">Try this. </span>{r.tryNext}</p>
               </div>
             </li>
           ))}

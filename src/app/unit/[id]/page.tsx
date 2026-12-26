@@ -24,7 +24,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               <span className="flex flex-wrap items-baseline gap-x-5">
                 <KannadaPhrase as="span" size="lg">{p.kannada}</KannadaPhrase>
                 <span className="roman text-[18px]">{p.roman}</span>
-                <span className="text-[16px] underline decoration-terra decoration-2 underline-offset-4 group-hover:decoration-[3px]">{p.english}</span>
+                <span className="text-[16px] underline decoration-accent decoration-2 underline-offset-4 group-hover:decoration-[3px]">{p.english}</span>
               </span>
             </Link>
           </li>

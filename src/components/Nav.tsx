@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 
 const ITEMS = [["/", "Today"], ["/sounds", "Sounds"], ["/units", "Units"], ["/print", "Fridge sheet"]] as const;
 
-/** Four tabs. The current page is marked with a heavier weight and a terracotta rule underneath, never colour alone. */
+/** Four tabs. The current page is marked with a heavier weight and a cream rule underneath (orange appears only on hover), never colour alone. */
 export default function Nav() {
   const path = usePathname();
   const current = (href: string) =>
@@ -20,7 +20,7 @@ export default function Nav() {
             key={href}
             href={href}
             aria-current={on ? "page" : undefined}
-            className={`inline-flex min-h-11 items-center text-[15px] text-ink no-underline shadow-[inset_0_-3px_0_transparent] hover:shadow-[inset_0_-2px_0_var(--terra)] ${on ? "font-semibold !shadow-[inset_0_-3px_0_var(--terra)]" : ""}`}
+            className={`inline-flex min-h-11 items-center text-[15px] text-ink no-underline shadow-[inset_0_-3px_0_transparent] hover:shadow-[inset_0_-2px_0_var(--accent)] ${on ? "font-semibold !shadow-[inset_0_-3px_0_var(--ink)]" : ""}`}
           >
             {label}
           </Link>
