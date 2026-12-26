@@ -1,10 +1,14 @@
 import Shell from "@/components/Shell";
 import UnitsTable from "@/components/UnitsTable";
+import Eyebrow from "@/components/ui/Eyebrow";
+
 export default function Page() {
   return (
-    <Shell margin={<p className="label">UNITS<br />2 OF 8 WRITTEN</p>}>
-      <h1 className="display" style={{ fontSize: 44, margin: "0 0 24px" }}>Units</h1>
+    <Shell>
+      <Eyebrow>Contents</Eyebrow>
+      <h1 className="serif m-0 mb-8 mt-1 text-[clamp(36px,6vw,52px)] font-normal leading-[1.1] tracking-[-0.01em]">Units</h1>
       <UnitsTable />
+      <p className="mt-6 text-[14px] text-ink-muted">2 of 8 units are written so far.</p>
     </Shell>
   );
 }

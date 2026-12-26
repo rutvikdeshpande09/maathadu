@@ -13,6 +13,7 @@ const Unit = z.object({ id: z.string(), number: z.number(), kannada: z.string(),
 const Contrast = z.object({
   id: z.string(), pair: z.tuple([z.string(), z.string()]), label: z.string(), description: z.string(),
   drills: z.array(z.object({ kannada: z.string(), roman: z.string(), english: z.string(), side: z.enum(["a", "b"]) })),
+  cue: z.object({ a: z.string(), b: z.string(), diagram: z.literal("dental-retroflex") }).optional(),
   verified: z.boolean(),
 });
 const Noise = z.object({ pairs: z.array(z.object({ target: z.string(), heard: z.string() })) });

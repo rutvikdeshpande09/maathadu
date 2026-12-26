@@ -2,19 +2,30 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const ITEMS = [["/", "Today"], ["/units", "Units"], ["/print", "This week"]] as const;
+const ITEMS = [["/", "Today"], ["/sounds", "Sounds"], ["/units", "Units"], ["/print", "Fridge sheet"]] as const;
 
-/** Tab row: the current tab gets the 3px accent bar and heavier weight; others stay plain until hovered. 44px tall targets. */
+/** Four tabs. The current page is marked with a heavier weight and a terracotta rule underneath, never colour alone. */
 export default function Nav() {
   const path = usePathname();
-  const current = (href: string) => (href === "/" ? path === "/" || path.startsWith("/practice") : path.startsWith(href) || (href === "/units" && path.startsWith("/unit")));
+  const current = (href: string) =>
+    href === "/" ? path === "/" || path.startsWith("/practice")
+    : href === "/units" ? path.startsWith("/unit")
+    : path.startsWith(href);
   return (
-    <nav aria-label="Main" className="flex gap-6">
-      {ITEMS.map(([href, label]) => (
-        <Link key={href} href={href} aria-current={current(href) ? "page" : undefined} className={`tab ${current(href) ? "tab-on" : ""}`}>
-          {label}
-        </Link>
-      ))}
+    <nav aria-label="Main" className="flex flex-wrap gap-x-6">
+      {ITEMS.map(([href, label]) => {
+        const on = current(href);
+        return (
+          <Link
+            key={href}
+            href={href}
+            aria-current={on ? "page" : undefined}
+            className={`inline-flex min-h-11 items-center text-[15px] text-ink no-underline shadow-[inset_0_-3px_0_transparent] hover:shadow-[inset_0_-2px_0_var(--terra)] ${on ? "font-semibold !shadow-[inset_0_-3px_0_var(--terra)]" : ""}`}
+          >
+            {label}
+          </Link>
+        );
+      })}
     </nav>
   );
 }

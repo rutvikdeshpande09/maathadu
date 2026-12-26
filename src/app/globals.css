@@ -1,146 +1,85 @@
 @import "tailwindcss";
 
-/* Tokens: see docs/design-system.md. Accent is for clickable things only. */
+/* Tokens: see docs/design-system.md. Paper and ink; terracotta only on things you can press or on a teacher's mark. */
 :root {
-  --paper: #F4F3EF;
-  --surface: #FAF9F6;
-  --ink: #18181B;
-  --ink-muted: #5B5B63;
-  --rule: #E4E2DC;
-  --accent: #FF4F1A;
-  --accent-line: #F04A15;
-  --accent-pressed: #E64311;
-  --ok: #1F6B4A;
-  --off: #A15C00;
+  --paper: #FBF8F3;
+  --paper-2: #F6F1E7;
+  --page: #FFFDF9;        /* the lifted page of a card */
+  --rule: #E4DDD0;       /* hairlines, decorative only */
+  --edge: #857C6F;       /* borders that must be seen (3:1+) */
+  --ink: #23201D;
+  --ink-muted: #5E574E;
+  --terra: #A64430;      /* press, link, teacher's annotation */
+  --terra-press: #8F3826;
+  --indigo: #3A5268;     /* calm information */
+  --sage: #4D6B5A;       /* "sounds clear" */
 }
 
 @theme inline {
   --color-paper: var(--paper);
-  --color-surface: var(--surface);
+  --color-paper-2: var(--paper-2);
+  --color-page: var(--page);
+  --color-rule: var(--rule);
+  --color-edge: var(--edge);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
-  --color-rule: var(--rule);
-  --color-accent: var(--accent);
-  --color-ok: var(--ok);
-  --color-off: var(--off);
-  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
-  --font-display: var(--font-newsreader), Georgia, serif;
-  --font-kn-display: var(--font-kn-serif), serif;
-  --font-kn: var(--font-kn-sans), sans-serif;
+  --color-terra: var(--terra);
+  --color-terra-press: var(--terra-press);
+  --color-indigo: var(--indigo);
+  --color-sage: var(--sage);
+  --font-sans: var(--f-sans), system-ui, sans-serif;
+  --font-serif: var(--f-serif), Georgia, serif;
+  --font-kn-display: var(--f-kn-serif), serif;
+  --font-kn: var(--f-kn-sans), sans-serif;
 }
 
 html { background: var(--paper); }
 body {
-  background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 16px;
+  font-family: var(--f-sans), var(--f-kn-sans), system-ui, sans-serif;
+  font-size: 17px;
   line-height: 1.6;
+  background-color: var(--paper);
+  /* Cotton paper: fixed fine grain, very low contrast, no animation. */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .2  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
-/* Kannada script: generous line height, no tracking, ever. */
-:lang(kn), .kn { font-family: var(--font-kn); line-height: 1.7; letter-spacing: 0; }
-.kn-display { font-family: var(--font-kn-display); line-height: 1.7; letter-spacing: 0; }
+/* Kannada: taller line box and no tracking so conjuncts and vowel signs never clip. */
+:lang(kn), .kn { font-family: var(--f-kn-sans), sans-serif; line-height: 1.9; letter-spacing: 0; }
+.kn-display { font-family: var(--f-kn-serif), serif; line-height: 1.9; letter-spacing: 0; padding-block: 0.08em; }
 
-.display { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.05; }
-.label { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+.serif { font-family: var(--f-serif), var(--f-kn-serif), Georgia, serif; }
+.roman { font-family: var(--f-serif), Georgia, serif; font-style: italic; }
 
-/* Text link / secondary action: 2px accent underline, 3px on hover, no colour change. */
-.link {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--accent-line);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-  background: none; border: 0; padding: 0; font: inherit; cursor: pointer;
-}
-.link:hover { text-decoration-thickness: 3px; }
-
-/* Primary action: flat accent fill, ink text, 1px ink border, 4px radius. */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  background: var(--accent); color: var(--ink);
-  border: 1px solid var(--ink); border-radius: 4px;
-  padding: 14px 24px; font-family: var(--font-sans); font-size: 20px; font-weight: 600; line-height: 1.2;
-  cursor: pointer;
-}
-.btn:hover { text-decoration: underline; text-underline-offset: 3px; }
-.btn:active { background: var(--accent-pressed); }
-.btn:disabled, .btn[aria-disabled="true"] {
-  background: var(--rule); color: var(--ink-muted); border-color: var(--rule); cursor: not-allowed; text-decoration: none;
-}
-
-/* Selected row / choice: 3px accent bar on the leading edge plus heavier weight. */
-.selected { box-shadow: inset 3px 0 0 var(--accent-line); font-weight: 600; }
-
-/* Focus ring on every interactive element: ink outline plus accent outer ring. */
+/* Focus: ink ring plus a paper gap, on everything interactive. */
 :is(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--ink);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--accent-line);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-/* Feedback marks: underline plus mono label. Never used on buttons. */
-.mark-ok { text-decoration: underline; text-decoration-color: var(--ok); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.mark-off { text-decoration: underline; text-decoration-color: var(--off); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+/* Page settle: a short fade and 6px rise, like a page laid down. */
+.settle { animation: settle 260ms ease-out both; }
+@keyframes settle { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-/* Skeleton: flat rule colour, no shimmer. */
-.skeleton { background: var(--rule); border-radius: 2px; }
+/* Breathing ring (listening / checking). */
+.ring { animation: breathe 3.2s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { transform: scale(0.94); opacity: 0.55; } 50% { transform: scale(1.04); opacity: 1; } }
 
-/* Motion: 150-200ms ease-out, opacity and transform only. */
-.fade-in { animation: fade-in 180ms ease-out; }
-@keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+.skeleton { background: var(--rule); border-radius: 3px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
+/* Ruled workbook lines behind a block of writing. */
+.ruled { background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 47px, var(--rule) 47px, var(--rule) 48px); }
+
+/* Print: ink-friendly, no grain, no fills. */
 @media print {
-  .no-print, header, aside { display: none !important; }
-  html, body { background: #fff; }
-  .print-row { break-inside: avoid; }
-  @page { margin: 18mm; }
+  .no-print, header, footer { display: none !important; }
+  html, body { background: #fff !important; background-image: none !important; color: #000; font-size: 12pt; }
+  .print-keep { break-inside: avoid; }
+  @page { margin: 14mm; }
 }
-
-/* ---- Workbook layer. Spacing steps: 8 / 16 / 24 / 48. ---- */
-.wordmark { font-family: var(--font-display); font-size: 24px; letter-spacing: -0.02em; line-height: 1.05; color: var(--ink); text-decoration: none; padding: 12px 0; }
-.wordmark:hover { text-decoration: underline; text-decoration-color: var(--accent-line); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-
-.tab { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); text-decoration: none; box-shadow: inset 0 -3px 0 transparent; }
-.tab:hover { box-shadow: inset 0 -2px 0 var(--accent-line); }
-.tab:active { box-shadow: inset 0 -3px 0 var(--accent-pressed); }
-.tab-on { font-weight: 500; box-shadow: inset 0 -3px 0 var(--accent-line); }
-.tab-on:hover { box-shadow: inset 0 -3px 0 var(--accent-line); }
-
-.note { font-size: 14px; line-height: 1.6; color: var(--ink-muted); max-width: 34ch; }
-.intro { font-size: 20px; margin: 0; color: var(--ink-muted); }
-
-.phrase { font-size: clamp(44px, 9vw, 72px); overflow-wrap: anywhere; }
-.roman { font-family: var(--font-mono); font-size: 20px; margin: 8px 0 0; }
-.english { font-size: 16px; margin: 8px 0 0; color: var(--ink-muted); }
-.mono-sm { font-family: var(--font-mono); font-size: 14px; }
-.muted-sm { font-size: 14px; color: var(--ink-muted); }
-
-/* Standalone links and buttons get 44px targets. */
-.tap { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; }
-.link:active { text-decoration-color: var(--accent-pressed); text-decoration-thickness: 3px; }
-
-/* Feedback marks on the big phrase read at display size. */
-.phrase .mark-ok, .phrase .mark-off { text-decoration-thickness: 3px; text-underline-offset: 10px; }
-.verdict { font-family: var(--font-mono); font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; margin: 0; }
-.feedback-note { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: baseline; margin: 16px 0 0; font-size: 16px; color: var(--off); }
-
-.field-label { display: block; font-size: 16px; font-weight: 600; }
-.field { display: block; width: 100%; margin-top: 8px; padding: 16px; font-size: 28px; background: var(--surface); border: 1px solid var(--ink); border-radius: 4px; color: var(--ink); }
-.help { font-size: 14px; color: var(--ink-muted); margin: 8px 0 0; }
-
-.drill-row { display: grid; grid-template-columns: minmax(110px, 160px) 120px 1fr; gap: 16px; align-items: baseline; border-bottom: 1px solid var(--rule); padding: 16px 0; }
-@media (max-width: 520px) { .drill-row { grid-template-columns: 1fr auto; } .drill-row .muted-sm { grid-column: 1 / -1; } }
-
-/* Whole-row link: no underline on the script; the English label carries the accent underline and a leading bar appears on hover. */
-.row-link { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; color: var(--ink); text-decoration: none; min-height: 44px; }
-.link-text { text-decoration: underline; text-decoration-color: var(--accent-line); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.row-link:hover .link-text { text-decoration-thickness: 3px; }
-.row-link:active .link-text { text-decoration-color: var(--accent-pressed); }

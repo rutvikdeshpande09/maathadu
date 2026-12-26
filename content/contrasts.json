@@ -57,7 +57,12 @@
         "side": "b"
       }
     ],
-    "verified": false
+    "verified": false,
+    "cue": {
+      "a": "Tip of your tongue touches the back of your top teeth.",
+      "b": "Tip of your tongue curls back toward the roof of your mouth.",
+      "diagram": "dental-retroflex"
+    }
   },
   {
     "id": "dental-retroflex-d",
@@ -117,7 +122,12 @@
         "side": "b"
       }
     ],
-    "verified": false
+    "verified": false,
+    "cue": {
+      "a": "Tip of your tongue touches the back of your top teeth.",
+      "b": "Tip of your tongue curls back toward the roof of your mouth.",
+      "diagram": "dental-retroflex"
+    }
   },
   {
     "id": "dental-retroflex-n",
@@ -177,7 +187,12 @@
         "side": "b"
       }
     ],
-    "verified": false
+    "verified": false,
+    "cue": {
+      "a": "Tip of your tongue touches the back of your top teeth.",
+      "b": "Tip of your tongue curls back toward the roof of your mouth.",
+      "diagram": "dental-retroflex"
+    }
   },
   {
     "id": "k-kh",
@@ -537,6 +552,11 @@
         "side": "b"
       }
     ],
-    "verified": false
+    "verified": false,
+    "cue": {
+      "a": "Tip of your tongue touches just behind your top teeth.",
+      "b": "Tip of your tongue curls back and touches the roof of your mouth.",
+      "diagram": "dental-retroflex"
+    }
   }
 ]

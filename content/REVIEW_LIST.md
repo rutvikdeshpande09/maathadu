@@ -32,6 +32,10 @@ Please check script, roman spelling, and English meaning. Mark corrections inlin
 
 Description: Dental ತ: tongue tip touches the back of the upper teeth. Retroflex ಟ: tongue tip curls back to the roof of the mouth.
 
+Tongue cue, first sound: Tip of your tongue touches the back of your top teeth.
+Tongue cue, second sound: Tip of your tongue curls back toward the roof of your mouth.
+Tongue diagram: simplified sketch, check it matches what you teach.
+
 | side | kannada | roman | english |
 |---|---|---|---|
 | a | ತಲೆ | tale | head |
@@ -47,6 +51,10 @@ Description: Dental ತ: tongue tip touches the back of the upper teeth. Retrofl
 
 Description: Dental ದ: tongue tip touches the back of the upper teeth. Retroflex ಡ: tongue tip curls back to the roof of the mouth.
 
+Tongue cue, first sound: Tip of your tongue touches the back of your top teeth.
+Tongue cue, second sound: Tip of your tongue curls back toward the roof of your mouth.
+Tongue diagram: simplified sketch, check it matches what you teach.
+
 | side | kannada | roman | english |
 |---|---|---|---|
 | a | ದಿನ | dina | day |
@@ -61,6 +69,10 @@ Description: Dental ದ: tongue tip touches the back of the upper teeth. Retrofl
 ### dental vs retroflex n (ನ / ಣ)
 
 Description: Dental ನ: tongue tip touches the back of the upper teeth. Retroflex ಣ: tongue tip curls back to the roof of the mouth.
+
+Tongue cue, first sound: Tip of your tongue touches the back of your top teeth.
+Tongue cue, second sound: Tip of your tongue curls back toward the roof of your mouth.
+Tongue diagram: simplified sketch, check it matches what you teach.
 
 | side | kannada | roman | english |
 |---|---|---|---|
@@ -151,6 +163,10 @@ Description: ಉ is a short sound. ಊ is held about twice as long.
 ### l vs retroflex l (ಲ / ಳ)
 
 Description: ಲ: tongue tip touches just behind the upper teeth. ಳ: tongue tip curls back and touches the roof of the mouth.
+
+Tongue cue, first sound: Tip of your tongue touches just behind your top teeth.
+Tongue cue, second sound: Tip of your tongue curls back and touches the roof of your mouth.
+Tongue diagram: simplified sketch, check it matches what you teach.
 
 | side | kannada | roman | english |
 |---|---|---|---|

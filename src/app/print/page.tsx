@@ -1,5 +1,8 @@
 import Shell from "@/components/Shell";
 import PrintSheet from "@/components/PrintSheet";
+
+export const metadata = { title: "Fridge sheet · Maathadu" };
+
 export default function Page() {
-  return <Shell margin={<p className="label no-print">THIS WEEK</p>}><PrintSheet /></Shell>;
+  return <Shell><PrintSheet /></Shell>;
 }

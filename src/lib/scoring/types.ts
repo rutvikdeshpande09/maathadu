@@ -4,6 +4,7 @@ export type Contrast = {
   label: string;
   description: string;
   drills: { kannada: string; roman: string; english: string; side: "a" | "b" }[];
+  cue?: { a: string; b: string; diagram: "dental-retroflex" };
   verified: boolean;
 };
 

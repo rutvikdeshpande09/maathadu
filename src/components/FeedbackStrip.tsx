@@ -1,22 +1,42 @@
 import { contrastById } from "@/lib/content";
-import type { ScoreResult } from "@/lib/scoring";
+import { sideOf, type ScoreResult } from "@/lib/scoring";
+import SoundChip from "./ui/SoundChip";
 
-/** Verdict word plus a plain note per missed sound. The marks themselves sit on the big phrase. Never a number. */
+/** Plain words per sound: what happened, then one small thing to try. Never a number, a grade or a red X. */
 export default function FeedbackStrip({ result }: { result: ScoreResult }) {
-  const notes = result.aksharas.filter((a) => a.status === "off").map((a) => {
-    const c = a.contrastId ? contrastById(a.contrastId) : undefined;
-    return { text: a.text, label: c ? `${c.pair[0]} vs ${c.pair[1]}. ${c.description}` : "This sound was different. Say it again, slowly." };
-  });
   const ok = result.verdict === "got it";
+  const rows = result.aksharas
+    .map((a, i) => ({ a, i }))
+    .filter(({ a }) => a.status === "off")
+    .map(({ a, i }) => {
+      const c = a.contrastId ? contrastById(a.contrastId) : undefined;
+      const m = result.flagged.find((x) => x.kind === "sub" && x.index === i);
+      const side = c && m?.target ? sideOf(c, m.target) : undefined;
+      return {
+        text: a.text,
+        happened: c ? `This one is easy to swap with its neighbour: ${c.pair[0]} and ${c.pair[1]} are different sounds.` : "This sound came out a little different.",
+        tryNext: (c?.cue && side ? c.cue[side] : null) ?? c?.description ?? "Say it again slowly, one sound at a time.",
+      };
+    });
   return (
-    <section aria-label="Feedback" className="fade-in border-t border-rule pt-6">
-      <p className="verdict" style={{ color: ok ? "var(--ok)" : "var(--off)" }}>{result.verdict}</p>
-      {notes.map((n, i) => (
-        <p key={i} className="feedback-note">
-          <span lang="kn" className="kn" style={{ fontSize: 20 }}>{n.text}</span>
-          <span>{n.label}</span>
-        </p>
-      ))}
+    <section aria-label="Feedback" className="settle">
+      <h2 className={`serif m-0 text-[28px] font-medium ${ok ? "text-sage" : "text-ink"}`}>
+        {ok ? "That sounded clear." : "Almost. A few sounds to try again."}
+      </h2>
+      {ok && <p className="m-0 mt-2 text-ink-muted">Now say it out loud to someone at home.</p>}
+      {rows.length > 0 && (
+        <ul className="m-0 mt-5 list-none divide-y divide-rule border-y border-rule p-0">
+          {rows.map((r, i) => (
+            <li key={i} className="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[90px_1fr]">
+              <SoundChip status="off" className="kn-display self-start justify-self-start text-[30px]"><span lang="kn">{r.text}</span></SoundChip>
+              <div>
+                <p className="m-0 text-[16px]"><span className="font-semibold">What happened. </span>{r.happened}</p>
+                <p className="m-0 mt-1 text-[16px]"><span className="font-semibold text-terra">Try this. </span>{r.tryNext}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

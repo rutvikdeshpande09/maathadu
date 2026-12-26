@@ -9,6 +9,7 @@ lines.push("", "## Contrast descriptions and drill words", "");
 for (const c of read("contrasts.json")) {
   if (c.verified) continue;
   lines.push(`### ${c.label} (${c.pair.join(" / ")})`, "", `Description: ${c.description}`, "");
+  if (c.cue) lines.push(`Tongue cue, first sound: ${c.cue.a}`, `Tongue cue, second sound: ${c.cue.b}`, "Tongue diagram: simplified sketch, check it matches what you teach.", "");
   lines.push("| side | kannada | roman | english |", "|---|---|---|---|");
   for (const d of c.drills) lines.push(`| ${d.side} | ${d.kannada} | ${d.roman} | ${d.english} |`);
   lines.push("");
