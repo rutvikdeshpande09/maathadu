@@ -1,13 +1,14 @@
 "use client";
 import { useState } from "react";
-import { noise, contrastMap, phrases, phraseById, contrastById } from "@/lib/content";
-import { scorePhrase, pickBest, buildDrill, sideOf, detectPatternsFromIds, type ScoreResult } from "@/lib/scoring";
+import { noise, speechBlindPairs, contrasts, contrastMap, phrases, phraseById, contrastById } from "@/lib/content";
+import { scorePhrase, pickBest, buildDrill, sideOf, soundsInPhrase, detectPatternsFromIds, type ScoreResult } from "@/lib/scoring";
 import { useSpeechSupported, useListen, LISTEN_MESSAGES } from "@/lib/useSpeech";
 import { record } from "@/lib/progress";
 import { useProgress } from "@/lib/useProgress";
 import PhraseDisplay from "./PhraseDisplay";
 import FeedbackStrip from "./FeedbackStrip";
 import HearControls from "./HearControls";
+import ListenCompare from "./ListenCompare";
 import DrillWord from "./DrillWord";
 import PaperCard from "./ui/PaperCard";
 import InkButton from "./ui/InkButton";
@@ -40,7 +41,7 @@ export default function Practice({ phraseId }: { phraseId: string }) {
   };
 
   const listen = useListen((candidates) => {
-    const picked = pickBest(phrase.kannada, candidates, contrastMap, noise);
+    const picked = pickBest(phrase.kannada, candidates, contrastMap, [...noise, ...speechBlindPairs]);
     if (!picked) return;
     setStage("checking");
     // A short settle so the page does not flip abruptly. Scoring itself is instant and local.
@@ -55,6 +56,7 @@ export default function Practice({ phraseId }: { phraseId: string }) {
   const again = () => { setResult(null); setHeard(null); setText(""); listen.reset(); setStage("say"); };
   const listening = listen.state === "listening";
 
+  const sounds = soundsInPhrase(phrase.kannada, contrasts);
   const first = result?.flagged.find((m) => m.kind === "sub" && m.contrastId) ?? null;
   const idx = phrases.findIndex((p) => p.id === phrase.id);
   const nextId = phrases[idx + 1]?.id;
@@ -121,9 +123,8 @@ export default function Practice({ phraseId }: { phraseId: string }) {
             <FeedbackStrip result={result} />
             {heard?.spoken && (
               <p className="m-0 mt-5 border-t border-rule pt-4 text-[15px] text-ink-muted">
-                The microphone wrote down: <span lang="kn" className="kn text-ink">{heard.text}</span>.{" "}
-                {result.verdict === "again" && result.flagged.some((m) => m.contrastId) &&
-                  "Similar sounds are easy for a microphone to mix up, so treat this as a hint, not a grade. If it sounded right to you, say it again or ask Ajji."}
+                The microphone wrote down: <span lang="kn" className="kn text-ink">{heard.text}</span>.
+                {sounds.length > 0 && " That checks the words. The similar sounds below are for your own ear."}
               </p>
             )}
             {pattern.length > 0 && (
@@ -133,7 +134,9 @@ export default function Practice({ phraseId }: { phraseId: string }) {
             )}
           </PaperCard>
 
-          {drill.length > 0 && drillContrast && (
+          {sounds.map((snd) => <ListenCompare key={snd.contrast.id} sound={snd} />)}
+
+          {drill.length > 0 && drillContrast && !drillContrast.cue && (
             <PaperCard aria-label="Practice words">
               <Eyebrow>Practice this sound</Eyebrow>
               <div className="mt-4 grid gap-8 md:grid-cols-[minmax(0,220px)_1fr]">

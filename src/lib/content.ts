@@ -3,7 +3,7 @@ import phrasesJson from "../../content/phrases.json";
 import unitsJson from "../../content/units.json";
 import contrastsJson from "../../content/contrasts.json";
 import noiseJson from "../../content/recognizer-noise.json";
-import { buildContrastMap } from "./scoring";
+import { buildContrastMap, cuedNoise } from "./scoring";
 
 const Phrase = z.object({
   id: z.string(), kannada: z.string(), roman: z.string(), english: z.string(),
@@ -23,6 +23,8 @@ export const units = z.array(Unit).parse(unitsJson);
 export const contrasts = z.array(Contrast).parse(contrastsJson);
 export const noise = Noise.parse(noiseJson).pairs;
 export const contrastMap = buildContrastMap(contrasts);
+/** Pairs the microphone cannot tell apart. Ignored when scoring speech, and handled by ear in ListenCompare. */
+export const speechBlindPairs = cuedNoise(contrasts);
 
 export const phraseById = (id: string) => phrases.find((p) => p.id === id);
 export const unitById = (id: string) => units.find((u) => u.id === id);

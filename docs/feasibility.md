@@ -79,3 +79,8 @@ Hand test on Chrome 159 / macOS: SR and TTS present, on-device kn-IN unavailable
 24 attempts over 8 phrases: 20 exact, 4 misses, all on retroflex/dental or ಳ/ಲ words (ಟಾಟಾ→ತಟ twice, ಹೊಳೆ→ಹೋಳಿ once; one more near-miss resolved by alternatives). The confidence value was constant (0.8388), so it is NOT used.
 The target appeared in the alternatives list in several misses, so scoring accepts any of the top 5 guesses (`pickBest`). Feedback on the hard contrasts is worded as a hint, not a grade.
 Still untested: Android Chrome, iPhone Safari. Where the Web Speech API is missing, the page falls back to typing and says so.
+
+## 6. Hand-test finding (Dec 27): the microphone cannot hear ನ/ಣ or ಲ/ಳ
+
+Saying the dental sound instead of the retroflex one (and the reverse) was still accepted. The recognizer picks the likeliest real word, so the exact sound is hidden. Typed text does expose the difference, speech does not.
+Change: for the four cued pairs (ತ/ಟ, ದ/ಡ, ನ/ಣ, ಲ/ಳ) speech substitutions are ignored in scoring (`speechBlindPairs`), and the app shows "Listen and compare" (`ListenCompare`): hear both sounds, say the phrase's word, and pick "first / second / not sure". Nothing is scored or saved there. The card appears only when the phrase has the retroflex sound.

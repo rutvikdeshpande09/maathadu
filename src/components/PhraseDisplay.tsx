@@ -6,6 +6,19 @@ import SoundChip from "./ui/SoundChip";
 type P = (typeof phrases)[number];
 const isKn = (s: string) => { const c = s.codePointAt(0)!; return c >= 0x0c80 && c <= 0x0cff; };
 
+type Part = { u: string; i: number };
+/** Split the akshara list into words, keeping the space or punctuation with the word it follows. */
+function groupWords(parts: Part[]): Part[][] {
+  const out: Part[][] = [];
+  let cur: Part[] = [];
+  for (const p of parts) {
+    cur.push(p);
+    if (/^\s+$/.test(p.u)) { out.push(cur); cur = []; }
+  }
+  if (cur.length) out.push(cur);
+  return out;
+}
+
 /** The big Kannada phrase with optional roman and English lines. With a result, each akshara is inked as clear or "try again". */
 export default function PhraseDisplay({
   phrase, result, showRoman = true, showEnglish = true, size = "xl",
@@ -17,9 +30,21 @@ export default function PhraseDisplay({
     <div>
       <KannadaPhrase size={size}>
         {result
-          ? parts.map(({ u, i }, n) => {
-              const a = i >= 0 ? result.aksharas[i] : undefined;
-              return a ? <SoundChip key={n} status={a.status}>{u}</SoundChip> : <span key={n}>{u}</span>;
+          ? groupWords(parts).map((w, wi) => {
+              // Keep each word whole: a long phrase may wrap between words, never inside one. The space sits outside the word.
+              const space = w.filter(({ u }) => /^\s+$/.test(u));
+              const word = w.filter(({ u }) => !/^\s+$/.test(u));
+              return (
+                <span key={wi}>
+                  <span className="inline-block whitespace-nowrap">
+                    {word.map(({ u, i }, n) => {
+                      const a = i >= 0 ? result.aksharas[i] : undefined;
+                      return a ? <SoundChip key={n} status={a.status}>{u}</SoundChip> : <span key={n}>{u}</span>;
+                    })}
+                  </span>
+                  {space.map(({ u }, n) => <span key={`s${n}`}>{u}</span>)}
+                </span>
+              );
             })
           : phrase.kannada}
       </KannadaPhrase>

@@ -168,3 +168,29 @@ describe("pickBest (recognizer alternatives)", () => {
     expect(pickBest("ಹೇಗಿದ್ದೀರಾ?", ["ಹೇಗಿದ್ದೀರಾ"], map)!.result.verdict).toBe("got it");
   });
 });
+
+import { soundsInPhrase, cuedNoise } from "./index";
+
+describe("soundsInPhrase / cuedNoise", () => {
+  it("finds retroflex ಣ and dental ನ in ಅಣ್ಣ phrase", () => {
+    const s = soundsInPhrase("ನನಗೆ ಒಬ್ಬ ಅಣ್ಣ ಇದ್ದಾನೆ", C).find((x) => x.contrast.id === "dental-retroflex-n")!;
+    expect(s.words.b).toEqual(["ಅಣ್ಣ"]);
+    expect(s.words.a).toEqual(["ನನಗೆ", "ಇದ್ದಾನೆ"]);
+    expect(s.focus).toBe("b");
+  });
+  it("finds ಳ in ಇದ್ದಾಳೆ", () => {
+    const s = soundsInPhrase("ನನಗೆ ಒಬ್ಬ ಅಕ್ಕ ಇದ್ದಾಳೆ", C).find((x) => x.contrast.id === "l-ll")!;
+    expect(s.words.b).toEqual(["ಇದ್ದಾಳೆ"]);
+  });
+  it("ignores contrasts without a cue (vowel length, aspiration)", () => {
+    const ids = soundsInPhrase("ಅಮ್ಮ ಕಾಲು", C).map((x) => x.contrast.id);
+    expect(ids).not.toContain("a-aa");
+    expect(ids).not.toContain("k-kh");
+  });
+  it("a phrase with none returns []", () => expect(soundsInPhrase("ಶುಭ", C).length).toBe(0));
+  it("a recognizer swap inside a cued pair is ignored, other errors are not", () => {
+    const n = cuedNoise(C);
+    expect(scorePhrase("ಅಣ್ಣ", "ಅನ್ನ", map, n).verdict).toBe("got it");
+    expect(scorePhrase("ಅಣ್ಣ", "ಅಕ್ಕ", map, n).verdict).toBe("again");
+  });
+});
