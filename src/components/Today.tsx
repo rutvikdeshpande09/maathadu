@@ -47,9 +47,9 @@ export default function Today() {
       <PaperCard aria-labelledby="privacy" className="!bg-paper-2 border-l-[3px] !border-l-indigo !p-5 md:!p-7">
         <h2 id="privacy" className="serif m-0 text-[22px] font-medium">Where your voice goes</h2>
         <p className="m-0 mt-2 max-w-[62ch] text-[16px]">
-          Right now you type what you said, so no sound is used at all. Nothing leaves this browser, and your progress stays here too.
-          There are no accounts, emails or names. When the microphone is added, your sound will be checked and then thrown away. It will never be saved,
-          and this note will say exactly where it goes before you ever press record.
+          Your progress stays in this browser. There are no accounts, emails or names.
+          If you press <strong>Speak</strong>, your browser sends your voice to its speech service to turn it into letters. In Chrome, that is Google.
+          Maathadu never records your voice and never saves it. You can always type your answer instead, and then no sound is used at all.
         </p>
       </PaperCard>
 

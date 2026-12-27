@@ -141,3 +141,30 @@ describe("drills and content", () => {
     expect(sideOf(c, "ಟ")).toBe("b");
   });
 });
+
+import { pickBest } from "./index";
+
+describe("pickBest (recognizer alternatives)", () => {
+  it("returns null with no candidates", () => expect(pickBest("ಟಾಟಾ", [], map)).toBeNull());
+  it("ignores blank candidates", () => expect(pickBest("ಟಾಟಾ", ["", "  "], map)).toBeNull());
+  it("top guess correct: no alternative used", () => {
+    const p = pickBest("ಟಾಟಾ", ["ಟಾಟಾ", "ತಟ"], map)!;
+    expect(p.result.verdict).toBe("got it");
+    expect(p.usedAlternative).toBe(false);
+  });
+  it("target in the alternatives counts as correct", () => {
+    const p = pickBest("ಟಾಟಾ", ["ತಟ", "ಟಾಟಾ", "ಪಾಠ"], map)!;
+    expect(p.result.verdict).toBe("got it");
+    expect(p.usedAlternative).toBe(true);
+    expect(p.heard).toBe("ಟಾಟಾ");
+  });
+  it("no match anywhere: scores the top guess", () => {
+    const p = pickBest("ಟಾಟಾ", ["ತಟ", "ಪಾಠ"], map)!;
+    expect(p.result.verdict).toBe("again");
+    expect(p.heard).toBe("ತಟ");
+    expect(p.usedAlternative).toBe(false);
+  });
+  it("ignores punctuation in the target", () => {
+    expect(pickBest("ಹೇಗಿದ್ದೀರಾ?", ["ಹೇಗಿದ್ದೀರಾ"], map)!.result.verdict).toBe("got it");
+  });
+});

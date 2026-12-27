@@ -17,7 +17,7 @@ export default function Shell({ children, wide = false }: { children: React.Reac
       <footer className="mt-20 border-t border-rule pt-5 text-[14px] leading-relaxed text-ink-muted">
         <p className="m-0 max-w-[60ch]">
           Built with AI help. The Kannada here is a draft and is still waiting for a fluent speaker to check it.
-          No accounts. Nothing you do is sent anywhere.
+          No accounts. Your progress never leaves this device. If you press Speak, your browser sends your voice to its speech service, and Maathadu does not keep it.
         </p>
       </footer>
     </div>

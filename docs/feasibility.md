@@ -72,3 +72,10 @@ I lean toward B if Chrome testing shows Web Speech is weak, but that is a guess 
 - Azure Kannada voices (2022): https://techcommunity.microsoft.com/t5/azure-ai-blog/azure-cognitive-services-releases-new-languages-and-voices-for/ba-p/3177458
 - Web Speech support: https://caniuse.com/speech-recognition
 - Chirp 3 STT price (reseller, unverified): https://openrouter.ai/models/google/chirp-3
+
+## 5. Decision (Dec 27, 2026): Option A
+
+Hand test on Chrome 159 / macOS: SR and TTS present, on-device kn-IN unavailable (audio goes to Google via the browser), voice "Soumya" (kn-IN, local) present.
+24 attempts over 8 phrases: 20 exact, 4 misses, all on retroflex/dental or ಳ/ಲ words (ಟಾಟಾ→ತಟ twice, ಹೊಳೆ→ಹೋಳಿ once; one more near-miss resolved by alternatives). The confidence value was constant (0.8388), so it is NOT used.
+The target appeared in the alternatives list in several misses, so scoring accepts any of the top 5 guesses (`pickBest`). Feedback on the hard contrasts is worded as a hint, not a grade.
+Still untested: Android Chrome, iPhone Safari. Where the Web Speech API is missing, the page falls back to typing and says so.
