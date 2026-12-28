@@ -1,4 +1,10 @@
 [
   { "id": "u1", "number": 1, "kannada": "ಶುಭಾಶಯಗಳು", "english": "Greetings", "verified": false },
-  { "id": "u2", "number": 2, "kannada": "ಕುಟುಂಬ", "english": "Family", "verified": false }
+  { "id": "u2", "number": 2, "kannada": "ಕುಟುಂಬ", "english": "Family", "verified": false },
+  { "id": "u3", "number": 3, "kannada": "ಊಟ", "english": "Food", "verified": false },
+  { "id": "u4", "number": 4, "kannada": "ಹಬ್ಬ", "english": "Festivals", "verified": false },
+  { "id": "u5", "number": 5, "kannada": "ಹೇಗಿದ್ದೀರಿ", "english": "How someone is", "verified": false },
+  { "id": "u6", "number": 6, "kannada": "ಫೋನ್ ಕರೆ", "english": "Phone calls with grandparents", "verified": false },
+  { "id": "u7", "number": 7, "kannada": "ವಿನಂತಿ", "english": "Asking for things", "verified": false },
+  { "id": "u8", "number": 8, "kannada": "ಧನ್ಯವಾದ", "english": "Thanking", "verified": false }
 ]
