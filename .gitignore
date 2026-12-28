@@ -10,3 +10,4 @@ eval/clips/*
 !eval/clips/.gitkeep
 .vercel
 .env*
+!.env.example

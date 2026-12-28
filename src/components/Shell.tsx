@@ -19,6 +19,10 @@ export default function Shell({ children, wide = false }: { children: React.Reac
           Built with AI help. The Kannada here is a draft and is still waiting for a fluent speaker to check it.
           No accounts. Your progress never leaves this device. If you press Speak, your browser sends your voice to its speech service, and Maathadu does not keep it.
         </p>
+        <p className="m-0 mt-3 flex flex-wrap gap-x-5">
+          <Link href="/share" className="inline-flex min-h-11 items-center text-ink underline decoration-accent decoration-2 underline-offset-4">Share with my teacher</Link>
+          <Link href="/teacher" className="inline-flex min-h-11 items-center text-ink underline decoration-accent decoration-2 underline-offset-4">For teachers</Link>
+        </p>
       </footer>
     </div>
   );

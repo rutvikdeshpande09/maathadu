@@ -2,9 +2,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const ITEMS = [["/", "Today"], ["/sounds", "Sounds"], ["/units", "Units"], ["/print", "Fridge sheet"]] as const;
+const ITEMS = [["/", "Today"], ["/sounds", "Sounds"], ["/units", "Units"], ["/call-ajji", "Call Ajji"], ["/print", "Fridge sheet"]] as const;
 
-/** Four tabs. The current page is marked with a heavier weight and a cream rule underneath (orange appears only on hover), never colour alone. */
+/** Five tabs. The current page is marked with a heavier weight and a cream rule underneath (orange appears only on hover), never colour alone. */
 export default function Nav() {
   const path = usePathname();
   const current = (href: string) =>
