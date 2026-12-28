@@ -25,7 +25,7 @@ export function useSpeechSupported() {
 }
 
 export type ListenState = "idle" | "listening" | "error";
-export type ListenError = "denied" | "no-speech" | "no-mic" | "network" | "other";
+export type ListenError = "denied" | "no-speech" | "no-mic" | "network" | "timeout" | "other";
 
 /**
  * One-shot listening in Kannada. The audio is handled by the browser's speech service only:
@@ -36,8 +36,10 @@ export function useListen(onHeard: (candidates: string[]) => void) {
   const [error, setError] = useState<ListenError | null>(null);
   const rec = useRef<Rec | null>(null);
   const cb = useRef(onHeard);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const clear = () => { if (timer.current) { clearTimeout(timer.current); timer.current = null; } };
   useEffect(() => { cb.current = onHeard; });
-  useEffect(() => () => rec.current?.abort(), []);
+  useEffect(() => () => { clear(); rec.current?.abort(); }, []);
 
   const start = useCallback(() => {
     const C = ctor();
@@ -55,10 +57,12 @@ export function useListen(onHeard: (candidates: string[]) => void) {
       const out: string[] = [];
       for (let i = 0; i < first.length; i++) out.push(first[i].transcript);
       got = true;
+      clear();
       cb.current(out);
     };
     r.onerror = (e) => {
       failed = true;
+      clear();
       setError(
         e.error === "not-allowed" || e.error === "service-not-allowed" ? "denied"
         : e.error === "no-speech" ? "no-speech"
@@ -68,12 +72,18 @@ export function useListen(onHeard: (candidates: string[]) => void) {
       setState("error");
     };
     r.onend = () => {
+      clear();
       if (!got && !failed) { setError("no-speech"); setState("error"); }
       else if (got) setState("idle");
     };
     rec.current = r;
     setError(null);
     setState("listening");
+    // Some browsers (iPhone Safari with Kannada) accept start() and then never answer. Do not leave the learner waiting.
+    clear();
+    timer.current = setTimeout(() => {
+      if (!got && !failed) { failed = true; r.abort(); setError("timeout"); setState("error"); }
+    }, 15000);
     try { r.start(); } catch { setError("other"); setState("error"); }
   }, []);
 
@@ -87,5 +97,6 @@ export const LISTEN_MESSAGES: Record<ListenError, string> = {
   "no-speech": "I did not hear anything. Press Speak and try again, a little closer to the microphone.",
   "no-mic": "No microphone was found on this device. You can type your answer instead.",
   network: "The speech service could not be reached. Check your connection, or type your answer instead.",
+  timeout: "This device did not start listening, which can happen with Kannada on some phones. Please type your answer instead.",
   other: "Listening did not work this time. Try again, or type your answer instead.",
 };
