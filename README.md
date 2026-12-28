@@ -6,7 +6,7 @@ Live: https://maathadu.xyz · Entry: Cosmo Hacks 2026, high school division · T
 
 ## AI use and what has not been checked (please read)
 - **This project was built with AI assistance** (Claude, via Claude Code): code, design, tests, and the first draft of all Kannada content.
-- **Call Ajji uses an AI model at run time** (Anthropic Claude, through a server route). Ajji's lines are generated from words the learner already knows and are validated by the app, but they are **not reviewed by a fluent speaker**.
+- **Call Ajji can use an AI model at run time** (Anthropic Claude or Google Gemini, chosen by server settings, through a server route; with no key set it uses fixed lines). Ajji's lines are generated from words the learner already knows and are validated by the app, but they are **not reviewed by a fluent speaker**.
 - **All Kannada content is an AI draft.** Every phrase in `content/*.json` is marked `"verified": false`. A family member who speaks Kannada read the review list and said it looked right, but that is not a teacher's review, and **nothing is marked verified**. See `content/REVIEW_LIST.md` for every phrase, tongue cue and sketch that still needs a fluent speaker.
 - The tongue sketches are simplified drawings, not anatomy.
 
@@ -26,7 +26,7 @@ Heritage learners can follow Kannada but do not practice *speaking* it, because 
 ## Privacy (the part we cared about most)
 - **No accounts, emails or names.** Progress lives in the browser (`localStorage`).
 - **Audio is never recorded or stored by Maathadu.** If the learner presses *Speak*, **the browser sends the voice to its own speech service** (in Chrome, that is Google) and gives us back text. We say this on the first screen and next to the button. Typing is always available and then no sound is used.
-- **Call Ajji** sends the learner's *typed or spoken-to-text Kannada line* (max 80 characters, Kannada script only) to the AI service to get a reply. It is not stored by us.
+- **Call Ajji** sends the learner's *typed or spoken-to-text Kannada line* (max 80 characters, Kannada script only, no name or account attached) to the AI service to get a reply. We do not store it. **If the service is Google's free Gemini tier, Google's terms allow it to use that content to improve its products**, which is why a paid or no-training service is better for real use with children.
 - **Teacher view has no database.** A learner makes a short text code (nickname, class name, counts, up to three tricky-sound ids). The teacher pastes the codes into a page that adds them up in the browser. Nothing is uploaded.
 - Because the target users are children, a parent or teacher should know about the browser speech service before a child uses *Speak*.
 
@@ -57,7 +57,7 @@ npm install
 npm test            # 114 tests
 npm run dev         # http://localhost:3000
 ```
-Optional, for Call Ajji with the real model: copy `.env.example` to `.env.local` and set `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL`. Without them Call Ajji uses fixed lines.
+Optional, for Call Ajji with a real model: copy `.env.example` to `.env.local` and set either `ANTHROPIC_API_KEY` + `ANTHROPIC_MODEL`, or `GEMINI_API_KEY` + `GEMINI_MODEL`. Without them Call Ajji uses fixed lines.
 
 ## Timeline
 Dec 2026: feasibility spike, design system, scaffold, content, practice loop, scoring and tests. Dec 27: Web Speech with alternatives, Listen and compare after hand-testing showed the recognizer cannot hear the sound pairs. Dec 27: units 3 to 8, Call Ajji, share-by-code teacher view, README and demo video. Reviewed by one family member for the Kannada; not by a teacher.

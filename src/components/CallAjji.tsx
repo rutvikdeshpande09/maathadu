@@ -78,7 +78,8 @@ export default function CallAjji() {
         <div className="mt-8"><InkButton onClick={start}>Start the call</InkButton></div>
         <p className="m-0 mt-6 max-w-[62ch] text-[14px] text-ink-muted">
           Ajji is an AI, not a person. Her lines are made from words you already know and are checked by the app, but a fluent speaker has not reviewed them.
-          What you say is sent to the AI service to get her reply, and Maathadu does not keep it.
+          What you say is sent to an AI service (Anthropic or Google, depending on how this site is set up) to get her reply, and Maathadu does not keep it.
+          The lines are short, have no name or account attached, and if the service is Google&apos;s free one, Google may use them to improve its products.
         </p>
       </PaperCard>
     );

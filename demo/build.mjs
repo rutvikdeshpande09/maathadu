@@ -1,53 +1,57 @@
-// Renders the demo video from the LIVE site: records each scene with Playwright, narrates with the macOS voice (`say`),
+// Renders the demo video from the LIVE site: records each scene with Playwright, narrates with a neural voice (edge-tts),
 // burns in English captions (an overlay in the page), and joins the scenes with ffmpeg.
 //   cd demo && npm i && node build.mjs            (BASE=http://localhost:3123 to record a local build)
 import { chromium } from "playwright";
 import ffmpegPath from "ffmpeg-static";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, rmSync, writeFileSync, readdirSync, renameSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const BASE = process.env.BASE ?? "https://maathadu.xyz";
-const VOICE = process.env.VOICE ?? "Samantha";
-const RATE = process.env.RATE ?? "168";
+// Voice: a Microsoft neural voice through edge-tts (free, no key). Set VOICE=say:Samantha to use the macOS voice instead.
+const VOICE = process.env.VOICE ?? "en-US-AvaMultilingualNeural";
+const RATE = process.env.RATE ?? "-4%";
 const W = 1280, H = 720;
 const work = join(import.meta.dirname, "work"), out = join(import.meta.dirname, "out");
 rmSync(work, { recursive: true, force: true }); mkdirSync(work, { recursive: true }); mkdirSync(out, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// The narration is in script.txt: one block per scene, blocks separated by a blank line. It is spoken exactly as written.
+const script = readFileSync(join(import.meta.dirname, "script.txt"), "utf8").trim().split(/\n\s*\n/).map((t) => t.replace(/\s+/g, " ").trim());
 
 const BANNER = "Maathadu · High school division · Cosmo Hacks 2026 · Theme: Tech for Student or Community Life";
 
 /** Each scene: narration text, a path to open, and steps [fraction of the scene, async (page) => ...]. */
 const scenes = [
   { path: "/", banner: true,
-    text: "This is Maathadu, our entry in the high school division of Cosmo Hacks 2026, for the theme: Tech for Student or Community Life. A quick disclosure. This project was built with AI assistance, and it uses an AI model inside the app. I will point out exactly where.",
+    text: "",
     steps: [[0.55, (p) => scrollTo(p, 260)]] },
   { path: "/", banner: true,
-    text: "Many kids understand Kannada at home, but freeze when they have to speak it to a grandparent. Maathadu is a quiet place to practice that. There are no accounts, no emails, and no names.",
+    text: "",
     steps: [[0.1, (p) => scrollTo(p, 0)], [0.6, (p) => scrollTo(p, 620)]] },
   { path: "/",
-    text: "The first screen says where your voice goes. If you press Speak, your browser sends your voice to its speech service, which in Chrome is Google. Maathadu never records it or keeps it, and you can always type instead.",
+    text: "",
     steps: [[0.05, (p) => p.locator("#privacy").scrollIntoViewIfNeeded()], [0.1, (p) => scrollTo(p, 420)]] },
   { path: "/practice/u2p5",
-    text: "Each phrase shows Kannada, roman letters, and English. You can hear it with your device's Kannada voice, then say it. In Chrome you press Speak. On other browsers, you type your answer.",
+    text: "",
     steps: [[0.4, (p) => p.getByRole("button", { name: "Roman letters" }).click()], [0.6, (p) => p.getByRole("button", { name: "Roman letters" }).click()], [0.8, (p) => scrollTo(p, 480)]] },
   { path: "/practice/u2p5",
-    text: "Feedback is about each sound, in plain words. Here the learner typed a plain n where the phrase has a retroflex n, so that sound is marked try again, with a tip. There is never a score or a red cross.",
+    text: "",
     steps: [[0.1, (p) => scrollTo(p, 420)], [0.2, (p) => p.locator("#said").fill("ನನಗೆ ಒಬ್ಬ ಅನ್ನ ಇದ್ದಾನೆ")], [0.4, (p) => p.getByRole("button", { name: "Check what I typed" }).click()], [0.55, (p) => scrollTo(p, 120)], [0.7, (p) => scrollTo(p, 520)]] },
   { path: "/practice/u2p5", fill: true,
-    text: "We tested the speech recognizer and found it cannot hear the difference between pairs like n and retroflex n. So the app does not pretend it can. It asks you to listen to both sounds, with a tongue sketch, say the word, and tell it which one yours sounded like.",
+    text: "",
     steps: [[0.25, (p) => p.locator("[aria-label='Listen and compare']").scrollIntoViewIfNeeded()], [0.5, (p) => scrollTo(p, 1500)], [0.8, (p) => p.getByRole("button", { name: "the second sound" }).click()]] },
   { path: "/call-ajji",
-    text: "Call Ajji is a five turn conversation with an AI grandmother. She only uses words from the unit you pick. The app checks every reply against that word list, and if the AI fails or breaks the rules, she says a fixed line instead, and the screen tells you.",
+    text: "",
     steps: [[0.25, (p) => p.selectOption("#unit", "u3")], [0.4, (p) => p.getByRole("button", { name: "Start the call" }).click()], [0.62, (p) => p.locator("ul button").nth(2).click()], [0.8, (p) => scrollTo(p, 380)]] },
   { path: "/teacher",
-    text: "Teachers get a class view with no server. Learners make a short code with a nickname and counts, and the teacher pastes the codes in. It adds them up in the browser, and nothing is uploaded. This is an invented example class.",
+    text: "",
     steps: [[0.3, (p) => p.getByRole("button", { name: "See an example class" }).click()], [0.6, (p) => scrollTo(p, 700)]] },
   { path: "/print",
-    text: "There is also a one page sheet for the fridge, so the family can practice together.",
+    text: "",
     steps: [] },
   { path: "/units",
-    text: "Here is what we measured. The recognizer got twenty of twenty four test attempts right, it does not work for Kannada on iPhone Safari so typing is the fallback, and every Kannada phrase is still an AI draft that a fluent teacher needs to check. The README lists all of these limits. Thank you.",
+    text: "",
     steps: [] },
 ];
 
@@ -55,6 +59,9 @@ async function scrollTo(p, y) { await p.evaluate((top) => window.scrollTo({ top,
 
 const ff = (...a) => execFileSync(ffmpegPath, ["-y", "-hide_banner", "-loglevel", "error", ...a]);
 const sentences = (t) => t.match(/[^.!?:]+[.!?:]?\s*/g).map((s) => s.trim()).filter(Boolean);
+
+if (script.length !== scenes.length) throw new Error(`script.txt has ${script.length} blocks but there are ${scenes.length} scenes`);
+scenes.forEach((sc, i) => { sc.text = script[i]; });
 
 const browser = await chromium.launch();
 const clips = [];
@@ -64,8 +71,9 @@ const stamp = (s) => { const ms = Math.round(s * 1000); const f = (n, l = 2) => 
 
 for (let i = 0; i < scenes.length; i++) {
   const sc = scenes[i], tag = String(i + 1).padStart(2, "0");
-  const aiff = join(work, `${tag}.aiff`);
-  execFileSync("say", ["-v", VOICE, "-r", RATE, "-o", aiff, sc.text]);
+  const aiff = join(work, `${tag}.${VOICE.startsWith("say:") ? "aiff" : "mp3"}`);
+  if (VOICE.startsWith("say:")) execFileSync("say", ["-v", VOICE.slice(4), "-o", aiff, sc.text]);
+  else execFileSync(join(import.meta.dirname, ".venv/bin/edge-tts"), ["--voice", VOICE, `--rate=${RATE}`, "--text", sc.text, "--write-media", aiff]);
   const info = execFileSync("afinfo", [aiff]).toString();
   const dur = parseFloat(/estimated duration: ([\d.]+)/.exec(info)[1]);
   const total = dur + 0.7;

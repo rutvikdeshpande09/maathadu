@@ -1,0 +1,19 @@
+This is Maathadu, our entry in the high school division of Cosmo Hacks 2026, for the theme: Tech for Student or Community Life. A quick disclosure. This project was built with AI assistance, and it uses an AI model inside the app. I will point out exactly where.
+
+Many kids understand Kannada at home, but freeze when they have to speak it to a grandparent. Maathadu is a quiet place to practice that. There are no accounts, no emails, and no names.
+
+The first screen says where your voice goes. If you press Speak, your browser sends your voice to its speech service, which in Chrome is Google. Maathadu never records it or keeps it, and you can always type instead.
+
+Each phrase shows Kannada, roman letters, and English. You can hear it with your device's Kannada voice, then say it. In Chrome you press Speak. On other browsers, you type your answer.
+
+Feedback is about each sound, in plain words. Here the learner typed a plain n where the phrase has a retroflex n, so that sound is marked try again, with a tip. There is never a score or a red cross.
+
+We tested the speech recognizer and found it cannot hear the difference between pairs like n and retroflex n. So the app does not pretend it can. It asks you to listen to both sounds, with a tongue sketch, say the word, and tell it which one yours sounded like.
+
+Call Ajji is a five turn conversation with an AI grandmother. She only uses words from the unit you pick. The app checks every reply against that word list, and if the AI fails or breaks the rules, she says a fixed line instead, and the screen tells you.
+
+Teachers get a class view with no server. Learners make a short code with a nickname and counts, and the teacher pastes the codes in. It adds them up in the browser, and nothing is uploaded. This is an invented example class.
+
+There is also a one page sheet for the fridge, so the family can practice together.
+
+Here is what we measured. The recognizer got twenty of twenty four test attempts right, it does not work for Kannada on iPhone Safari so typing is the fallback, and every Kannada phrase is still an AI draft that a fluent teacher needs to check. The README lists all of these limits. Thank you.

@@ -13,3 +13,4 @@ eval/clips/*
 !.env.example
 demo/out/
 demo/work/
+demo/.venv/
