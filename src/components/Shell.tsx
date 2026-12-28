@@ -6,7 +6,7 @@ import KannadaPhrase from "./ui/KannadaPhrase";
 export default function Shell({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
   return (
     <div className={`mx-auto px-5 pb-16 pt-3 md:px-10 ${wide ? "max-w-[1080px]" : "max-w-[900px]"}`}>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-3 focus:text-paper">Skip to the content</a>
+      <a href="#main" className="sr-only skip">Skip to the content</a>
       <header className="mb-8 flex flex-wrap items-center justify-between gap-x-8 border-b border-rule pb-1 md:mb-14">
         <Link href="/" className="flex items-baseline gap-3 py-3 text-ink no-underline">
           <span className="serif text-[26px] leading-none tracking-[-0.01em]">Maathadu</span>

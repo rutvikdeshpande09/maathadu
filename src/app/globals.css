@@ -74,6 +74,7 @@ body {
 }
 
 .skeleton { background: var(--rule); border-radius: 3px; }
+.sr-only.skip:focus { position: fixed; left: 16px; top: 16px; z-index: 50; width: auto; height: auto; margin: 0; padding: 12px 16px; clip: auto; overflow: visible; background: var(--ink); color: var(--paper); border-radius: 6px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 /* Ruled workbook lines behind a block of writing. */
