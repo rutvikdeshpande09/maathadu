@@ -9,7 +9,7 @@ import { join } from "node:path";
 
 const BASE = process.env.BASE ?? "https://maathadu.xyz";
 // Voice: a Microsoft neural voice through edge-tts (free, no key). Set VOICE=say:Samantha to use the macOS voice instead.
-const VOICE = process.env.VOICE ?? "en-US-AvaMultilingualNeural";
+const VOICE = process.env.VOICE ?? "en-US-AndrewMultilingualNeural";
 const RATE = process.env.RATE ?? "-4%";
 const W = 1280, H = 720;
 const work = join(import.meta.dirname, "work"), out = join(import.meta.dirname, "out");
@@ -61,7 +61,9 @@ const ff = (...a) => execFileSync(ffmpegPath, ["-y", "-hide_banner", "-loglevel"
 const sentences = (t) => t.match(/[^.!?:]+[.!?:]?\s*/g).map((s) => s.trim()).filter(Boolean);
 
 if (script.length !== scenes.length) throw new Error(`script.txt has ${script.length} blocks but there are ${scenes.length} scenes`);
-scenes.forEach((sc, i) => { sc.text = script[i]; });
+// The words are spoken exactly as written in script.txt. Two display/pronunciation touches only: the app name is always said
+// "Maathaadu" (as the author asked) and shown as "Maathadu" in captions; "kannada" is capitalised in captions.
+scenes.forEach((sc, i) => { sc.spoken = script[i].replace(/Maath?aadu/g, "Maathaadu"); sc.text = script[i].replace(/Maath?aadu/g, "Maathadu").replace(/\bkannada\b/g, "Kannada"); });
 
 const browser = await chromium.launch();
 const clips = [];
@@ -72,8 +74,11 @@ const stamp = (s) => { const ms = Math.round(s * 1000); const f = (n, l = 2) => 
 for (let i = 0; i < scenes.length; i++) {
   const sc = scenes[i], tag = String(i + 1).padStart(2, "0");
   const aiff = join(work, `${tag}.${VOICE.startsWith("say:") ? "aiff" : "mp3"}`);
-  if (VOICE.startsWith("say:")) execFileSync("say", ["-v", VOICE.slice(4), "-o", aiff, sc.text]);
-  else execFileSync(join(import.meta.dirname, ".venv/bin/edge-tts"), ["--voice", VOICE, `--rate=${RATE}`, "--text", sc.text, "--write-media", aiff]);
+  if (VOICE.startsWith("say:")) execFileSync("say", ["-v", VOICE.slice(4), "-o", aiff, sc.spoken]);
+  else for (let attempt = 1; ; attempt++) { // the online voice service can drop a request; retry before giving up
+    try { execFileSync(join(import.meta.dirname, ".venv/bin/edge-tts"), ["--voice", VOICE, `--rate=${RATE}`, "--text", sc.spoken, "--write-media", aiff], { stdio: "pipe" }); break; }
+    catch (e) { if (attempt >= 4) throw e; await sleep(2000 * attempt); }
+  }
   const info = execFileSync("afinfo", [aiff]).toString();
   const dur = parseFloat(/estimated duration: ([\d.]+)/.exec(info)[1]);
   const total = dur + 0.7;

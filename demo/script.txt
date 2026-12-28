@@ -1,4 +1,4 @@
-This is Maathadu, our entry in the high school division of Cosmo Hacks 2026, for the theme: Tech for Student or Community Life. A quick disclosure. This project was built with AI assistance, and it uses an AI model inside the app. I will point out exactly where.
+This is Maathaadu, a quiet place to practice kannada by yourself.
 
 Many kids understand Kannada at home, but freeze when they have to speak it to a grandparent. Maathadu is a quiet place to practice that. There are no accounts, no emails, and no names.
 
