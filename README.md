@@ -32,7 +32,7 @@ Heritage learners can follow Kannada but do not practice *speaking* it, because 
 
 ## How it works
 - Next.js (App Router) · TypeScript · Tailwind v4 · Vitest · zod. Deployed on Vercel.
-- **Scoring** (`src/lib/scoring`, deterministic, 61 tests): Unicode NFC normalisation, akshara splitting, phoneme-level alignment (Levenshtein), a map of learner-typical sound contrasts, a recognizer-noise filter, and a "2 of the last 3 attempts" pattern rule so one slip never labels a child.
+- **Scoring** (`src/lib/scoring`, deterministic, 60 tests): Unicode NFC normalisation, akshara splitting, phoneme-level alignment (Levenshtein), a map of learner-typical sound contrasts, a recognizer-noise filter, and a "2 of the last 3 attempts" pattern rule so one slip never labels a child.
 - **Speech**: Web Speech API (`kn-IN`) asks for 5 alternatives. If any alternative matches the target it counts (`pickBest`), because the recognizer often snaps to a real word. Confidence values are not used (they were constant in testing).
 - **Call Ajji safety** (`src/lib/ajji.ts`, `src/app/api/ajji/route.ts`): the learner's line must be short Kannada script, and is passed to the model fenced as data. The persona is fixed. Every Kannada word in the reply must exist in the allowed vocabulary (the unit plus phrases the learner has said); otherwise one retry, then a fixed line from the unit, and the screen says so. Five turns, then a summary. Per-IP rate limit. Key and model name are environment variables, server only.
 - **Share by code** (`src/lib/share.ts`): strict zod parsing, nicknames reduced to letters and digits, no HTML ever rendered from a code.
